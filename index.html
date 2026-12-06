@@ -5,311 +5,66 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dein Späti — Dortmund</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Arial', sans-serif;
-        }
-        body {
-            line-height: 1.6;
-            color: #333;
-            background: #fff;
-        }
-
-        /* HEADER & NAVIGATION */
-        header {
-            background: #111;
-            color: white;
-            padding: 15px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #ffcc00;
-        }
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 25px;
-            font-size: 15px;
-            transition: color 0.3s;
-        }
-        nav a:hover {
-            color: #ffcc00;
-        }
-
-        /* HERO SECTION */
-        .hero {
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1546639074-bf46b57a7293?w=1200');
-            background-size: cover;
-            background-position: center;
-            padding: 100px 20px;
-            text-align: center;
-            color: white;
-        }
-        .hero h1 {
-            font-size: 48px;
-            margin-bottom: 15px;
-        }
-        .hero p {
-            font-size: 20px;
-            margin-bottom: 30px;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .btn {
-            display: inline-block;
-            background: #ffcc00;
-            color: #111;
-            padding: 14px 30px;
-            font-weight: bold;
-            text-decoration: none;
-            border-radius: 4px;
-            transition: background 0.3s;
-        }
-        .btn:hover {
-            background: #e6b800;
-        }
-
-        /* SECTION STYLES */
-        section {
-            padding: 60px 40px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .section-title {
-            font-size: 32px;
-            text-align: center;
-            margin-bottom: 40px;
-            color: #111;
-            position: relative;
-        }
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 4px;
-            background: #ffcc00;
-            margin: 10px auto 0;
-        }
-
-        /* INFO CARDS */
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-        .info-card {
-            background: #f9f9f9;
-            padding: 30px;
-            border-radius: 8px;
-            text-align: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-        .info-card h3 {
-            font-size: 20px;
-            margin-bottom: 15px;
-            color: #111;
-        }
-
-        /* OPENING HOURS */
-        .hours-table {
-            max-width: 500px;
-            margin: 0 auto;
-            background: #f9f9f9;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-        .hours-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 14px 25px;
-            border-bottom: 1px solid #eee;
-        }
-        .hours-row:last-child {
-            border-bottom: none;
-        }
-        .hours-row:nth-child(even) {
-            background: #fff;
-        }
-        .hours-row .day {
-            font-weight: 600;
-        }
-
-        /* TABS FOR INVENTORY & ORDER */
-        .tabs-container {
-            background: #f9f9f9;
-            border-radius: 8px;
-            padding: 25px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-        .tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 25px;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 15px;
-        }
-        .tab-btn {
-            padding: 10px 18px;
-            background: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 600;
-            transition: all 0.2s;
-        }
-        .tab-btn.active {
-            background: #ffcc00;
-            color: #111;
-        }
-        .tab-content {
-            display: none;
-        }
-        .tab-content.active {
-            display: block;
-        }
-
-        /* TABLES */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-            border-radius: 6px;
-            overflow: hidden;
-        }
-        th {
-            background: #111;
-            color: white;
-            padding: 12px;
-            text-align: left;
-            font-size: 14px;
-        }
-        td {
-            padding: 10px 12px;
-            border-bottom: 1px solid #eee;
-            font-size: 14px;
-        }
-        tr:hover td {
-            background: #f9f9f9;
-        }
-
-        /* ORDER FORM */
-        .order-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 12px;
-        }
-        .order-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #f4f4f4;
-            padding: 10px 14px;
-            border-radius: 4px;
-        }
-        .order-item input {
-            width: 50px;
-            padding: 5px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            text-align: center;
-        }
-        .order-total {
-            margin-top: 25px;
-            padding: 20px;
-            background: #fff8dc;
-            border-radius: 6px;
-            text-align: right;
-        }
-        .order-total h3 {
-            font-size: 24px;
-            color: #111;
-        }
-        .order-buttons {
-            margin-top: 15px;
-            display: flex;
-            gap: 10px;
-            justify-content: flex-end;
-        }
-        button {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 4px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .btn-calc {
-            background: #28a745;
-            color: white;
-        }
-        .btn-clear {
-            background: #dc3545;
-            color: white;
-        }
-
-        /* FOOTER */
-        footer {
-            background: #111;
-            color: white;
-            padding: 50px 40px 30px;
-            margin-top: 40px;
-        }
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-        }
-        .footer-col h3 {
-            color: #ffcc00;
-            margin-bottom: 20px;
-            font-size: 18px;
-        }
-        .footer-col p, .footer-col a {
-            color: #ccc;
-            text-decoration: none;
-            margin-bottom: 10px;
-            display: block;
-        }
-        .footer-col a:hover {
-            color: #ffcc00;
-        }
-        .copyright {
-            text-align: center;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #333;
-            color: #777;
-            font-size: 13px;
-        }
-
-        /* RESPONSIVE */
-        @media(max-width: 768px) {
-            header { flex-wrap: wrap; padding: 15px; }
-            nav { margin-top: 10px; width: 100%; }
-            nav a { margin: 0 10px; font-size: 13px; }
-            .hero h1 { font-size: 32px; }
-            section { padding: 40px 20px; }
+        * {margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif;}
+        body {line-height:1.6; color:#333; background:#fff;}
+        header {background:#111; color:#fff; padding:15px 40px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100;}
+        .logo {font-size:24px; font-weight:bold; color:#ffcc00;}
+        nav a {color:#fff; text-decoration:none; margin-left:25px; font-size:15px;}
+        nav a:hover {color:#ffcc00;}
+        .hero {background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url('https://images.unsplash.com/photo-1546639074-bf46b57a7293?w=1200'); background-size:cover; background-position:center; padding:100px 20px; text-align:center; color:#fff;}
+        .hero h1 {font-size:48px; margin-bottom:15px;}
+        .hero p {font-size:20px; margin-bottom:30px; max-width:700px; margin-left:auto; margin-right:auto;}
+        .btn {display:inline-block; background:#ffcc00; color:#111; padding:14px 30px; font-weight:bold; text-decoration:none; border-radius:4px;}
+        .btn:hover {background:#e6b800;}
+        section {padding:60px 40px; max-width:1200px; margin:0 auto;}
+        .section-title {font-size:32px; text-align:center; margin-bottom:40px; color:#111;}
+        .section-title::after {content:''; display:block; width:60px; height:4px; background:#ffcc00; margin:10px auto 0;}
+        .info-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px;}
+        .info-card {background:#f9f9f9; padding:30px; border-radius:8px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+        .hours-table {max-width:500px; margin:0 auto; background:#f9f9f9; border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+        .hours-row {display:flex; justify-content:space-between; padding:14px 25px; border-bottom:1px solid #eee;}
+        .hours-row:nth-child(even) {background:#fff;}
+        .tabs-container {background:#f9f9f9; border-radius:8px; padding:25px; box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+        .tabs {display:flex; flex-wrap:wrap; gap:8px; margin-bottom:25px; border-bottom:2px solid #ddd; padding-bottom:15px;}
+        .tab-btn {padding:10px 18px; background:#fff; border:none; border-radius:4px; cursor:pointer; font-size:14px; font-weight:600;}
+        .tab-btn.active {background:#ffcc00; color:#111;}
+        .tab-content {display:none;}
+        .tab-content.active {display:block;}
+        h3 {margin:25px 0 15px; font-size:18px;}
+        table {width:100%; border-collapse:collapse; background:#fff; border-radius:6px; overflow:hidden;}
+        th {background:#111; color:#fff; padding:12px; text-align:left; font-size:14px;}
+        td {padding:10px 12px; border-bottom:1px solid #eee; font-size:14px;}
+        tr:hover td {background:#f9f9f9;}
+        .order-grid {display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px;}
+        .order-item {display:flex; justify-content:space-between; align-items:center; background:#fff; padding:12px 15px; border-radius:6px; border:1px solid #e0e0e0;}
+        .order-item input {width:60px; padding:6px; border:1px solid #ccc; border-radius:4px; text-align:center;}
+        .order-summary {margin-top:25px; padding:20px; background:#fff8dc; border-radius:6px;}
+        .summary-row {display:flex; justify-content:space-between; padding:8px 0; font-size:15px;}
+        .summary-row.total {font-size:24px; font-weight:bold; border-top:2px solid #e6c200; margin-top:10px; padding-top:15px;}
+        .order-buttons {margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;}
+        button {padding:12px 24px; border:none; border-radius:4px; font-size:15px; font-weight:600; cursor:pointer;}
+        .btn-calc {background:#28a745; color:#fff;}
+        .btn-calc:hover {background:#218838;}
+        .btn-clear {background:#dc3545; color:#fff;}
+        .btn-clear:hover {background:#c82333;}
+        .btn-print {background:#2b6cb0; color:#fff;}
+        .btn-print:hover {background:#225d9e;}
+        footer {background:#111; color:#fff; padding:40px; margin-top:40px;}
+        .footer-content {max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:40px;}
+        .footer-col h3 {color:#ffcc00; margin-bottom:15px;}
+        .footer-col p {color:#ccc; margin-bottom:8px;}
+        .copyright {text-align:center; margin-top:30px; padding-top:20px; border-top:1px solid #333; color:#777; font-size:13px;}
+        @media(max-width:768px) {
+            header {flex-wrap:wrap; padding:15px;}
+            nav {margin-top:10px; width:100%;}
+            nav a {margin:0 8px; font-size:13px;}
+            section {padding:40px 20px;}
+            .hero h1 {font-size:32px;}
         }
     </style>
 </head>
 <body>
 
-    <!-- HEADER -->
     <header>
         <div class="logo">🏪 Dein Späti</div>
         <nav>
@@ -321,109 +76,48 @@
         </nav>
     </header>
 
-    <!-- HERO SECTION -->
     <section class="hero">
         <h1>Dein Späti in Dortmund</h1>
         <p>Getränke, Snacks & mehr — täglich für dich da!</p>
         <a href="#inventory" class="btn">Jetzt Entdecken</a>
     </section>
 
-    <!-- ABOUT / INFO -->
     <section id="about">
-        <h2 class="section-title">Willkommen bei Deinem Späti</h2>
+        <h2 class="section-title">Über Uns</h2>
         <div class="info-grid">
-            <div class="info-card">
-                <h3>📍 Standort</h3>
-                <p>Dortmund, Nordrhein-Westfalen</p>
-            </div>
-            <div class="info-card">
-                <h3>🕐 Geöffnet</h3>
-                <p>Täglich<br>auch spät abends</p>
-            </div>
-            <div class="info-card">
-                <h3>🥤 Alles da</h3>
-                <p>Getränke, Bier, Tabak & Snacks</p>
-            </div>
+            <div class="info-card"><h3>📍 Standort</h3><p>Dortmund, Nordrhein-Westfalen</p></div>
+            <div class="info-card"><h3>🕐 Geöffnet</h3><p>Täglich<br>auch spät abends</p></div>
+            <div class="info-card"><h3>🥤 Alles da</h3><p>Getränke, Bier, Tabak & Snacks</p></div>
         </div>
     </section>
 
-    <!-- OPENING HOURS -->
-    <section id="hours" style="background: #f9f9f9; max-width: 100%;">
+    <section id="hours" style="background:#f9f9f9; max-width:100%;">
         <h2 class="section-title">Öffnungszeiten</h2>
         <div class="hours-table">
-            <div class="hours-row"><span class="day">Montag</span><span>08:00 – 23:00</span></div>
-            <div class="hours-row"><span class="day">Dienstag</span><span>08:00 – 23:00</span></div>
-            <div class="hours-row"><span class="day">Mittwoch</span><span>08:00 – 23:00</span></div>
-            <div class="hours-row"><span class="day">Donnerstag</span><span>08:00 – 23:00</span></div>
-            <div class="hours-row"><span class="day">Freitag</span><span>08:00 – 00:00</span></div>
-            <div class="hours-row"><span class="day">Samstag</span><span>09:00 – 00:00</span></div>
-            <div class="hours-row"><span class="day">Sonntag</span><span>10:00 – 22:00</span></div>
+            <div class="hours-row"><span>Montag</span><span>08:00 – 23:00</span></div>
+            <div class="hours-row"><span>Dienstag</span><span>08:00 – 23:00</span></div>
+            <div class="hours-row"><span>Mittwoch</span><span>08:00 – 23:00</span></div>
+            <div class="hours-row"><span>Donnerstag</span><span>08:00 – 23:00</span></div>
+            <div class="hours-row"><span>Freitag</span><span>08:00 – 00:00</span></div>
+            <div class="hours-row"><span>Samstag</span><span>09:00 – 00:00</span></div>
+            <div class="hours-row"><span>Sonntag</span><span>10:00 – 22:00</span></div>
         </div>
     </section>
 
-    <!-- INVENTORY & ORDER -->
     <section id="inventory">
-        <h2 class="section-title">Unser Sortiment</h2>
-        
+        <h2 class="section-title">Sortiment & Bestellung</h2>
         <div class="tabs-container">
             <div class="tabs">
-                <button class="tab-btn active" onclick="openTab('inv-all')">📊 Alle</button>
+                <button class="tab-btn" onclick="openTab('inv-all')">📊 Alle Artikel</button>
+                <button class="tab-btn active" onclick="openTab('order')">🛒 Bestellung</button>
                 <button class="tab-btn" onclick="openTab('inv-drinks')">🥤 Getränke</button>
                 <button class="tab-btn" onclick="openTab('inv-beer')">🍺 Bier</button>
                 <button class="tab-btn" onclick="openTab('inv-tobacco')">🚬 Tabak</button>
                 <button class="tab-btn" onclick="openTab('inv-snacks')">🥨 Snacks</button>
-                <button class="tab-btn" onclick="openTab('order')">🛒 Bestellung</button>
             </div>
 
             <!-- ALL ITEMS -->
-            <div id="inv-all" class="tab-content active">
-                <h3 style="margin-bottom:15px;">🥤 Getränke</h3>
-                <table>
-                    <tr><th>Artikel</th><th>Einheit</th><th>Preis (€)</th><th>Lager</th></tr>
-                    <tr><td>Cola 0.5L</td><td>Flasche</td><td>1.20</td><td>50</td></tr>
-                    <tr><td>Cola 1.0L</td><td>Flasche</td><td>2.10</td><td>30</td></tr>
-                    <tr><td>Cola Zero 0.5L</td><td>Flasche</td><td>1.20</td><td>40</td></tr>
-                    <tr><td>Orange Limonade 0.5L</td><td>Flasche</td><td>1.20</td><td>35</td></tr>
-                    <tr><td>Wasser mit Kohlensäure 0.5L</td><td>Flasche</td><td>0.80</td><td>60</td></tr>
-                    <tr><td>Stilles Wasser 0.5L</td><td>Flasche</td><td>0.70</td><td>55</td></tr>
-                    <tr><td>Eistee 0.5L</td><td>Flasche</td><td>1.30</td><td>40</td></tr>
-                    <tr><td>Energy Drink 0.25L</td><td>Dose</td><td>1.50</td><td>48</td></tr>
-                </table>
-
-                <h3 style="margin:25px 0 15px;">🍺 Bier</h3>
-                <table>
-                    <tr><th>Artikel</th><th>Einheit</th><th>Preis (€)</th><th>Lager</th></tr>
-                    <tr><td>Pilsner 0.33L</td><td>Flasche</td><td>1.00</td><td>60</td></tr>
-                    <tr><td>Pilsner 0.5L</td><td>Flasche</td><td>1.50</td><td>45</td></tr>
-                    <tr><td>Weizenbier 0.5L</td><td>Flasche</td><td>1.60</td><td>50</td></tr>
-                    <tr><td>Radler 0.5L</td><td>Flasche</td><td>1.50</td><td>35</td></tr>
-                    <tr><td>Dunkelbier 0.5L</td><td>Flasche</td><td>1.60</td><td>30</td></tr>
-                </table>
-
-                <h3 style="margin:25px 0 15px;">🚬 Tabak</h3>
-                <table>
-                    <tr><th>Artikel</th><th>Einheit</th><th>Preis (€)</th><th>Lager</th></tr>
-                    <tr><td>Marke A (Classic)</td><td>Packung</td><td>8.00</td><td>20</td></tr>
-                    <tr><td>Marke A (Lights)</td><td>Packung</td><td>8.00</td><td>18</td></tr>
-                    <tr><td>Marke B</td><td>Packung</td><td>7.70</td><td>24</td></tr>
-                    <tr><td>Marke C</td><td>Packung</td><td>7.30</td><td>30</td></tr>
-                    <tr><td>Drehtabak 30g</td><td>Dose</td><td>6.50</td><td>12</td></tr>
-                </table>
-
-                <h3 style="margin:25px 0 15px;">🥨 Snacks</h3>
-                <table>
-                    <tr><th>Artikel</th><th>Einheit</th><th>Preis (€)</th><th>Lager</th></tr>
-                    <tr><td>Kartoffelchips Salz</td><td>Tüte</td><td>1.50</td><td>30</td></tr>
-                    <tr><td>Kartoffelchips Paprika</td><td>Tüte</td><td>1.50</td><td>28</td></tr>
-                    <tr><td>Brezelsnack</td><td>Packung</td><td>1.30</td><td>35</td></tr>
-                    <tr><td>Erdnüsse</td><td>Tüte</td><td>1.80</td><td>20</td></tr>
-                    <tr><td>Schokolade Vollmilch</td><td>Tafel</td><td>1.20</td><td>40</td></tr>
-                    <tr><td>Popcorn</td><td>Tüte</td><td>1.40</td><td>24</td></tr>
-                </table>
-            </div>
-
-            <!-- SOFT DRINKS ONLY -->
-            <div id="inv-drinks" class="tab-content">
+            <div id="inv-all" class="tab-content">
                 <h3>🥤 Getränke</h3>
                 <table>
                     <tr><th>Artikel</th><th>Einheit</th><th>Preis (€)</th><th>Lager</th></tr>
@@ -431,4 +125,78 @@
                     <tr><td>Cola 1.0L</td><td>Flasche</td><td>2.10</td><td>30</td></tr>
                     <tr><td>Cola Zero 0.5L</td><td>Flasche</td><td>1.20</td><td>40</td></tr>
                     <tr><td>Orange Limonade 0.5L</td><td>Flasche</td><td>1.20</td><td>35</td></tr>
-                    <tr><td>Zit
+                    <tr><td>Limonade 0.5L</td><td>Flasche</td><td>1.10</td><td>45</td></tr>
+                    <tr><td>Wasser mit Kohlensäure 0.5L</td><td>Flasche</td><td>0.80</td><td>60</td></tr>
+                    <tr><td>Stilles Wasser 0.5L</td><td>Flasche</td><td>0.70</td><td>55</td></tr>
+                    <tr><td>Eistee 0.5L</td><td>Flasche</td><td>1.30</td><td>40</td></tr>
+                    <tr><td>Energy Drink 0.25L</td><td>Dose</td><td>1.50</td><td>48</td></tr>
+                    <tr><td>Fruchtsaft 0.33L</td><td>Flasche</td><td>1.60</td><td>25</td></tr>
+                </table>
+                <h3>🍺 Bier</h3>
+                <table>
+                    <tr><th>Artikel</th><th>Einheit</th><th>Preis (€)</th><th>Lager</th></tr>
+                    <tr><td>Pilsner 0.33L</td><td>Flasche</td><td>1.00</td><td>60</td></tr>
+                    <tr><td>Pilsner 0.5L</td><td>Flasche</td><td>1.50</td><td>45</td></tr>
+                    <tr><td>Weizenbier 0.5L</td><td>Flasche</td><td>1.60</td><td>50</td></tr>
+                    <tr><td>Weizenbier 0.33L</td><td>Flasche</td><td>1.10</td><td>40</td></tr>
+                    <tr><td>Dunkelbier 0.5L</td><td>Flasche</td><td>1.60</td><td>30</td></tr>
+                    <tr><td>Radler 0.5L</td><td>Flasche</td><td>1.50</td><td>35</td></tr>
+                    <tr><td>Pilsner Dose 0.5L</td><td>Dose</td><td>1.40</td><td>48</td></tr>
+                    <tr><td>Weizenbier Dose 0.5L</td><td>Dose</td><td>1.50</td><td>42</td></tr>
+                </table>
+                <h3>🚬 Tabak & Zubehör</h3>
+                <table>
+                    <tr><th>Artikel</th><th>Einheit</th><th>Preis (€)</th><th>Lager</th></tr>
+                    <tr><td>Marke A (Classic)</td><td>Packung</td><td>8.00</td><td>20</td></tr>
+                    <tr><td>Marke A (Lights)</td><td>Packung</td><td>8.00</td><td>18</td></tr>
+                    <tr><td>Marke B (Classic)</td><td>Packung</td><td>7.70</td><td>24</td></tr>
+                    <tr><td>Marke B (Lights)</td><td>Packung</td><td>7.70</td><td>22</td></tr>
+                    <tr><td>Marke C</td><td>Packung</td><td>7.30</td><td>30</td></tr>
+                    <tr><td>Marke D (Premium)</td><td>Packung</td><td>8.50</td><td>15</td></tr>
+                    <tr><td>Marke E (Slims)</td><td>Packung</td><td>7.90</td><td>16</td></tr>
+                    <tr><td>Drehtabak 30g</td><td>Dose</td><td>6.50</td><td>12</td></tr>
+                </table>
+                <h3>🥨 Snacks</h3>
+                <table>
+                    <tr><th>Artikel</th><th>Einheit</th><th>Preis (€)</th><th>Lager</th></tr>
+                    <tr><td>Kartoffelchips Salz</td><td>Tüte</td><td>1.50</td><td>30</td></tr>
+                    <tr><td>Kartoffelchips Paprika</td><td>Tüte</td><td>1.50</td><td>28</td></tr>
+                    <tr><td>Kartoffelchips Sour Cream</td><td>Tüte</td><td>1.60</td><td>25</td></tr>
+                    <tr><td>Brezelsnack</td><td>Packung</td><td>1.30</td><td>35</td></tr>
+                    <tr><td>Erdnüsse</td><td>Tüte</td><td>1.80</td><td>20</td></tr>
+                    <tr><td>Schokolade Vollmilch</td><td>Tafel</td><td>1.20</td><td>40</td></tr>
+                    <tr><td>Schokolade Dunkel</td><td>Tafel</td><td>1.30</td><td>22</td></tr>
+                    <tr><td>Energieriegel</td><td>Stück</td><td>1.80</td><td>18</td></tr>
+                    <tr><td>Popcorn</td><td>Tüte</td><td>1.40</td><td>24</td></tr>
+                    <tr><td>Cracker</td><td>Packung</td><td>1.20</td><td>26</td></tr>
+                </table>
+            </div>
+
+            <!-- ORDER FORM -->
+            <div id="order" class="tab-content active">
+                <h3>🛒 Bestellung aufgeben</h3>
+                <p style="margin-bottom:20px; color:#666;">Gib die Menge ein und klicke auf "Gesamt berechnen"</p>
+                
+                <h4 style="margin:20px 0 10px;">🥤 Getränke</h4>
+                <div class="order-grid">
+                    <div class="order-item"><span>Cola 0.5L — 1.20€</span><input type="number" min="0" value="0" id="o1"></div>
+                    <div class="order-item"><span>Cola 1.0L — 2.10€</span><input type="number" min="0" value="0" id="o2"></div>
+                    <div class="order-item"><span>Cola Zero 0.5L — 1.20€</span><input type="number" min="0" value="0" id="o3"></div>
+                    <div class="order-item"><span>Orange Limonade — 1.20€</span><input type="number" min="0" value="0" id="o4"></div>
+                    <div class="order-item"><span>Limonade 0.5L — 1.10€</span><input type="number" min="0" value="0" id="o5"></div>
+                    <div class="order-item"><span>Wasser 0.5L — 0.80€</span><input type="number" min="0" value="0" id="o6"></div>
+                    <div class="order-item"><span>Stilles Wasser — 0.70€</span><input type="number" min="0" value="0" id="o7"></div>
+                    <div class="order-item"><span>Eistee 0.5L — 1.30€</span><input type="number" min="0" value="0" id="o8"></div>
+                    <div class="order-item"><span>Energy Drink — 1.50€</span><input type="number" min="0" value="0" id="o9"></div>
+                    <div class="order-item"><span>Fruchtsaft 0.33L — 1.60€</span><input type="number" min="0" value="0" id="o10"></div>
+                </div>
+
+                <h4 style="margin:20px 0 10px;">🍺 Bier</h4>
+                <div class="order-grid">
+                    <div class="order-item"><span>Pilsner 0.33L — 1.00€</span><input type="number" min="0" value="0" id="o11"></div>
+                    <div class="order-item"><span>Pilsner 0.5L — 1.50€</span><input type="number" min="0" value="0" id="o12"></div>
+                    <div class="order-item"><span>Weizenbier 0.5L — 1.60€</span><input type="number" min="0" value="0" id="o13"></div>
+                    <div class="order-item"><span>Weizenbier 0.33L — 1.10€</span><input type="number" min="0" value="0" id="o14"></div>
+                    <div class="order-item"><span>Dunkelbier 0.5L — 1.60€</span><input type="number" min="0" value="0" id="o15"></div>
+                    <div class="order-item"><span>Radler 0.5L — 1.50€</span><input type="number" min="0" value="0" id="o16"></div>
+                    <div class="order-item"><span>Pilsner Dose 0.5L — 1.40€</span><input type="
