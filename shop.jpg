@@ -1,5 +1,101 @@
-  <div class="page-header">
-    <img src="vip-spaeti-front.jpg.JPG" alt="VIP Späti — Ihr freundlicher Späti in Dortmund" style="max-width:90%;border-radius:12px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+<!DOCTYPE html>
+<html lang="en">">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIP Späti - Shop Assistant</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+    body{background:#f8fafc;padding:20px}
+    .page-container{max-width:500px;margin:0 auto;text-align:center;padding-top:20px}
+    .shop-photo{width:100%;height:auto;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.1);margin-bottom:24px}
+    h1{color:#1e293b;font-size:28px;margin-bottom:8px}
+    .subtitle{color:#64748b;font-size:16px;margin-bottom:60px}
+    #chat-toggle{position:fixed;bottom:24px;right:24px;background:#2563eb;color:white;border:none;border-radius:50px;padding:14px 24px;font-size:16px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.15);z-index:1000}
+    #chat-toggle:hover{background:#1d4ed8}
+    #chat-container{display:none;position:fixed;bottom:90px;right:24px;width:360px;max-width:90vw;height:480px;max-height:80vh;background:white;border-radius:12px;box-shadow:0 5px 25px rgba(0,0,0,0.2);flex-direction:column;z-index:1001;overflow:hidden}
+    #chat-container.open{display:flex}
+    .chat-header{background:#2563eb;color:white;padding:14px 16px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+    .chat-header button{background:transparent;border:none;color:white;font-size:24px;cursor:pointer;line-height:1}
+    #chat-messages{flex:1;padding:16px;overflow-y:auto;background:#f8fafc}
+    .message{margin-bottom:12px;padding:10px 14px;border-radius:18px;line-height:1.5;font-size:14px;max-width:85%}
+    .bot{background:#e2e8f0;color:#1e293b;border-bottom-left-radius:4px}
+    .user{background:#2563eb;color:white;border-bottom-right-radius:4px;margin-left:auto}
+    .quick-replies{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px}
+    .quick-btn{font-size:13px;padding:8px 14px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:20px;cursor:pointer;transition:all 0.2s}
+    .quick-btn:hover{background:#dbeafe;border-color:#93c5fd}
+    .chat-input-area{display:flex;padding:12px;border-top:1px solid #e2e8f0;background:white;gap:8px}
+    #chat-input{flex:1;padding:12px 16px;border:1px solid #cbd5e1;border-radius:24px;font-size:14px;outline:none}
+    #chat-input:focus{border-color:#2563eb}
+    #chat-send{padding:12px 20px;background:#2563eb;color:white;border:none;border-radius:24px;cursor:pointer}
+    #chat-send:hover{background:#1d4ed8}
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <img src="shop.jpg" alt="VIP Späti — Ihr freundlicher Späti in Dortmund" class="shop-photo">
     <h1>🏪 VIP Späti</h1>
-    <p>Your friendly local shop in Dortmund — we're here to help!</p>
+    <p class="subtitle">Your friendly local shop in Dortmund — we're here to help!</p>
   </div>
+
+  <button id="chat-toggle">💬 Chat with us</button>
+
+  <div id="chat-container">
+    <div class="chat-header">
+      <span>🏪 VIP Späti Assistant</span>
+      <button id="chat-close">×</button>
+    </div>
+    <div id="chat-messages"></div>
+    <div class="quick-replies">
+      <button class="quick-btn" data-q="Opening hours">🕐 Hours</button>
+      <button class="quick-btn" data-q="Location">📍 Location</button>
+      <button class="quick-btn" data-q="Delivery">🚚 Delivery</button>
+      <button class="quick-btn" data-q="Products">💰 Products</button>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Type your question here...">
+      <button id="chat-send">Send</button>
+    </div>
+  </div>
+
+<script>
+const SHOP = {
+  name: "VIP Späti",
+  hours: "🕐 Monday – Friday: 09:00 – 18:00<br>🕐 Saturday: 10:00 – 16:00<br>🕐 Sunday & Public Holidays: Closed",
+  location: "📍 We are located in Dortmund!",
+  delivery: "🚚 Free delivery within Dortmund on orders over €15<br>📦 Smaller orders: €3.90<br>⏰ Usually same or next working day",
+  products: "💰 Our products:<br>☕ Coffee — €2.50<br>🥤 Cold drinks — €2.00–€3.50<br>🍫 Snacks — from €1.20",
+  welcome: "Hello! 👋 Welcome to VIP Späti. How can I help you today?"
+};
+
+function getAnswer(q){
+  q=q.toLowerCase();
+  if(/hour|open|close/.test(q)) return SHOP.hours;
+  if(/where|locat/.test(q)) return SHOP.location;
+  if(/deliver|shipping/.test(q)) return SHOP.delivery;
+  if(/product|price/.test(q)) return SHOP.products;
+  return "Thanks for your message! We'll get back to you soon.";
+}
+
+const toggle=document.getElementById('chat-toggle');
+const closeBtn=document.getElementById('chat-close');
+const container=document.getElementById('chat-container');
+const messages=document.getElementById('chat-messages');
+const input=document.getElementById('chat-input');
+const send=document.getElementById('chat-send');
+
+toggle.addEventListener('click',()=>{
+  container.classList.toggle('open');
+  if(messages.children.length===0) add(SHOP.welcome,'bot');
+});
+closeBtn.addEventListener('click',()=>container.classList.remove('open'));
+
+function add(t,s){const d=document.createElement('div');d.className='message '+s;d.innerHTML=t;messages.appendChild(d);messages.scrollTop=messages.scrollHeight;}
+function sendMsg(t){const m=t||input.value.trim();if(!m)return;add(m,'user');input.value='';setTimeout(()=>add(getAnswer(m),'bot'),450);}
+
+send.addEventListener('click',()=>sendMsg());
+input.addEventListener('keypress',e=>e.key==='Enter'&&sendMsg());
+document.querySelectorAll('.quick-btn').forEach(b=>b.addEventListener('click',()=>sendMsg(b.dataset.q)));
+</script>
+</body>
+</html>
