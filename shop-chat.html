@@ -1,34 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en">">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VIP Späti - Shop Assistant</title>
   <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+    body{background:#f8fafc}
     #chat-toggle{position:fixed;bottom:24px;right:24px;background:#2563eb;color:white;border:none;border-radius:50px;padding:14px 24px;font-size:16px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.15);z-index:1000}
     #chat-toggle:hover{background:#1d4ed8}
     #chat-container{display:none;position:fixed;bottom:90px;right:24px;width:360px;max-width:90vw;height:480px;max-height:80vh;background:white;border-radius:12px;box-shadow:0 5px 25px rgba(0,0,0,0.2);flex-direction:column;z-index:1001;overflow:hidden}
     #chat-container.open{display:flex}
     .chat-header{background:#2563eb;color:white;padding:14px 16px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
-    .chat-header button{background:transparent;border:none;color:white;font-size:20px;cursor:pointer}
+    .chat-header button{background:transparent;border:none;color:white;font-size:24px;cursor:pointer;line-height:1}
     #chat-messages{flex:1;padding:16px;overflow-y:auto;background:#f8fafc}
-    .message{margin-bottom:12px;padding:10px 14px;border-radius:18px;line-height:1.4;font-size:14px;max-width:85%}
+    .message{margin-bottom:12px;padding:10px 14px;border-radius:18px;line-height:1.5;font-size:14px;max-width:85%}
     .bot{background:#e2e8f0;color:#1e293b;border-bottom-left-radius:4px}
     .user{background:#2563eb;color:white;border-bottom-right-radius:4px;margin-left:auto}
-    .chat-input-area{display:flex;padding:12px;border-top:1px solid #e2e8f0;background:white}
-    #chat-input{flex:1;padding:10px 14px;border:1px solid #cbd5e1;border-radius:24px;font-size:14px;outline:none}
+    .quick-replies{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px}
+    .quick-btn{font-size:13px;padding:8px 14px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:20px;cursor:pointer;white-space:nowrap;transition:all 0.2s}
+    .quick-btn:hover{background:#dbeafe;border-color:#93c5fd}
+    .chat-input-area{display:flex;padding:12px;border-top:1px solid #e2e8f0;background:white;gap:8px}
+    #chat-input{flex:1;padding:12px 16px;border:1px solid #cbd5e1;border-radius:24px;font-size:14px;outline:none;transition:border 0.2s}
     #chat-input:focus{border-color:#2563eb}
-    #chat-send{margin-left:8px;padding:10px 18px;background:#2563eb;color:white;border:none;border-radius:24px;cursor:pointer}
+    #chat-send{padding:12px 20px;background:#2563eb;color:white;border:none;border-radius:24px;cursor:pointer;font-size:14px;transition:background 0.2s}
     #chat-send:hover{background:#1d4ed8}
-    .quick-replies{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 8px}
-    .quick-btn{font-size:12px;padding:6px 12px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:16px;cursor:pointer;white-space:nowrap}
-    .quick-btn:hover{background:#dbeafe}
+    .page-header{text-align:center;padding:40px 20px}
+    .page-header h1{color:#1e293b;font-size:28px;margin-bottom:8px}
+    .page-header p{color:#64748b;font-size:16px}
   </style>
 </head>
 <body>
-  <button id="chat-toggle">💬 Chat with VIP Späti</button>
+  <div class="page-header">
+    <h1>🏪 VIP Späti</h1>
+    <p>Your friendly local shop in Dortmund — we're here to help!</p>
+  </div>
+
+  <button id="chat-toggle">💬 Chat with us</button>
+
   <div id="chat-container">
-    <div class="chat-header"><span>🏪 VIP Späti Assistant</span><button id="chat-close">×</button></div>
+    <div class="chat-header">
+      <span>🏪 VIP Späti Assistant</span>
+      <button id="chat-close">×</button>
+    </div>
     <div id="chat-messages"></div>
     <div class="quick-replies">
       <button class="quick-btn" data-q="Opening hours">🕐 Hours</button>
@@ -37,7 +51,7 @@
       <button class="quick-btn" data-q="Products">💰 Products</button>
     </div>
     <div class="chat-input-area">
-      <input type="text" id="chat-input" placeholder="Type your question...">
+      <input type="text" id="chat-input" placeholder="Type your question here...">
       <button id="chat-send">Send</button>
     </div>
   </div>
@@ -45,45 +59,69 @@
 <script>
 const SHOP = {
   name: "VIP Späti",
-  hours: "🕐 Mon–Fri: 09:00–18:00<br>🕐 Sat: 10:00–16:00<br>🕐 Sun & Holidays: Closed",
-  location: "📍 We are in Dortmund!",
-  delivery: "🚚 Free delivery in Dortmund over €15<br>📦 Smaller orders: €3.90<br>⏰ Same or next working day",
-  contact: "📞 Phone: +49 231 12345678<br>📧 Email: hello@yourshop.de",
-  products: "💰 Our products:<br>☕ Coffee — €2.50<br>🥤 Cold drinks — €2.00–3.50<br>🍫 Snacks — from €1.20<br>Ask for anything else!",
-  welcome: "Hello! 👋 Welcome to VIP Späti. How can I help you today?"
+  hours: "🕐 Monday – Friday: 09:00 – 18:00<br>🕐 Saturday: 10:00 – 16:00<br>🕐 Sunday & Public Holidays: Closed",
+  location: "📍 We are located in Dortmund!<br>Your Street 123<br>44123 Dortmund, Germany",
+  delivery: "🚚 Free delivery within Dortmund on orders over €15<br>📦 Smaller orders: €3.90 delivery fee<br>⏰ Usually same or next working day",
+  contact: "📞 Phone: +49 231 12345678<br>📧 Email: hello@yourshop.de<br>We reply within a few hours!",
+  products: "💰 Our products:<br>☕ Coffee — €2.50<br>🥤 Cold drinks — €2.00–€3.50<br>🍫 Snacks — from €1.20<br>Ask if you don't see what you need! 😊",
+  welcome: "Hello! 👋 Welcome to VIP Späti. I'm here to help — ask me about our opening hours, location, delivery, or products!"
 };
 
-function getAnswer(q){
-  q=q.toLowerCase();
-  if(/hour|open|close/.test(q)) return SHOP.hours;
-  if(/where|locat|address/.test(q)) return SHOP.location;
-  if(/deliver|shipping|cost|fee/.test(q)) return SHOP.delivery;
-  if(/product|price|have|sell/.test(q)) return SHOP.products;
-  if(/contact|call|phone|email/.test(q)) return SHOP.contact;
-  if(/hi|hello|hey/.test(q)) return "Hello! 😊 How can I help?";
-  if(/thank|thanks/.test(q)) return "You're welcome! 😊";
-  return SHOP.contact + "<br><br>I'll pass your question to the owner!";
+function getAnswer(question){
+  const q = question.toLowerCase().trim();
+  if(!q) return "Sorry, I didn't catch that. Try asking about opening hours, location, delivery, or products!";
+  if(/hour|open|close|time|when|business/.test(q)) return SHOP.hours;
+  if(/where|locat|address|find|place|shop|store/.test(q)) return SHOP.location;
+  if(/deliver|shipping|ship|send|cost|fee|post|order|arrive/.test(q)) return SHOP.delivery;
+  if(/product|price|cost|have|sell|stock|available|menu|item/.test(q)) return SHOP.products;
+  if(/contact|call|phone|email|owner|reach|speak|person/.test(q)) return SHOP.contact;
+  if(/hi|hello|hey|good morning|good afternoon|good evening/.test(q)) return "Hello there! 😊 How can I help you today?";
+  if(/thank|thanks|cheers|great|perfect/.test(q)) return "You're welcome! 😊 Have a wonderful day!";
+  return "That's a great question! 🤔 I'm still learning — please contact us directly and we'll help you personally.<br><br>" + SHOP.contact;
 }
 
-const toggle=document.getElementById('chat-toggle');
-const closeBtn=document.getElementById('chat-close');
-const container=document.getElementById('chat-container');
-const messages=document.getElementById('chat-messages');
-const input=document.getElementById('chat-input');
-const send=document.getElementById('chat-send');
+const toggleBtn = document.getElementById('chat-toggle');
+const closeBtn = document.getElementById('chat-close');
+const container = document.getElementById('chat-container');
+const messagesDiv = document.getElementById('chat-messages');
+const inputField = document.getElementById('chat-input');
+const sendBtn = document.getElementById('chat-send');
 
-toggle.addEventListener('click',()=>{
+toggleBtn.addEventListener('click', () => {
   container.classList.toggle('open');
-  if(messages.children.length===0) add(SHOP.welcome,'bot');
+  if(container.classList.contains('open') && messagesDiv.children.length === 0){
+    addMessage(SHOP.welcome, 'bot');
+  }
 });
-closeBtn.addEventListener('click',()=>container.classList.remove('open'));
 
-function add(t,s){const d=document.createElement('div');d.className='message '+s;d.innerHTML=t;messages.appendChild(d);messages.scrollTop=messages.scrollHeight;}
-function sendMsg(t){const m=t||input.value.trim();if(!m)return;add(m,'user');input.value='';setTimeout(()=>add(getAnswer(m),'bot'),450);}
+closeBtn.addEventListener('click', () => {
+  container.classList.remove('open');
+});
 
-send.addEventListener('click',()=>sendMsg());
-input.addEventListener('keypress',e=>e.key==='Enter'&&sendMsg());
-document.querySelectorAll('.quick-btn').forEach(b=>b.addEventListener('click',()=>sendMsg(b.dataset.q)));
+function addMessage(text, sender){
+  const div = document.createElement('div');
+  div.className = `message ${sender}`;
+  div.innerHTML = text;
+  messagesDiv.appendChild(div);
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
+
+function sendMessage(text){
+  const msg = text || inputField.value.trim();
+  if(!msg) return;
+  addMessage(msg, 'user');
+  inputField.value = '';
+  setTimeout(() => {
+    addMessage(getAnswer(msg), 'bot');
+  }, 500);
+}
+
+sendBtn.addEventListener('click', () => sendMessage());
+inputField.addEventListener('keypress', e => e.key === 'Enter' && sendMessage());
+
+document.querySelectorAll('.quick-btn').forEach(btn => {
+  btn.addEventListener('click', () => sendMessage(btn.getAttribute('data-q')));
+});
 </script>
 </body>
 </html>
