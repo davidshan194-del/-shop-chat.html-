@@ -1,1 +1,124 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Order — Your Store</title>
+  <style>
+    * {box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0;}
+    body {background: #f9f9f9; color: #333; line-height: 1.6;}
+    header {background: #2d3748; color: white; padding: 20px; text-align: center;}
+    nav {background: white; padding: 12px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1);}
+    nav a {margin: 0 15px; text-decoration: none; color: #2d3748; font-weight: bold;}
+    main {max-width: 800px; margin: 30px auto; padding: 0 20px;}
+    .box {background: white; border-radius: 8px; padding: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 25px;}
+    .item {display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; align-items: center;}
+    .item:last-child {border-bottom: none;}
+    .total {font-size: 1.4em; font-weight: bold; text-align: right; padding-top: 15px; color: #e53e3e;}
+    input, textarea {width: 100%; padding: 10px; margin: 8px 0 15px; border: 1px solid #ddd; border-radius: 4px; font-size: 1em;}
+    label {font-weight: bold; display: block; margin-top: 10px;}
+    button {background: #2f855a; color: white; border: none; padding: 12px 24px; border-radius: 4px; cursor: pointer; font-size: 1em; width: 100%; font-weight: bold;}
+    button:hover {background: #276749;}
+    .clear {background: #718096; margin-top: 10px;}
+    .clear:hover {background: #4a5568;}
+    .empty {text-align: center; color: #718096; padding: 30px;}
+    footer {background: #2d3748; color: white; text-align: center; padding: 20px; margin-top: 50px; font-size: 0.9em;}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Your Order</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="products.html">Products</a>
+  <a href="order.html">Your Order</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<main>
+  <div class="box">
+    <h2>🛒 Your Cart</h2>
+    <div id="cart-content"></div>
+    <div class="total" id="total">Total: €0.00</div>
+    <button class="clear" onclick="clearCart()">Clear Order</button>
+  </div>
+
+  <div class="box" id="form-section" style="display:none;">
+    <h2>📝 Submit Your Order</h2>
+    <form action="https://formsubmit.co/your-email@example.com" method="POST">
+      <input type="hidden" name="_subject" value="New Order from Website">
+      <input type="hidden" name="order-details" id="order-details">
+      
+      <label for="name">Your Name *</label>
+      <input type="text" id="name" name="customer-name" required>
+      
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone">
+      
+      <label for="note">Note (pickup time, etc.)</label>
+      <textarea id="note" name="note" rows="3"></textarea>
+      
+      <button type="submit">✅ Send Order</button>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <p>Your Store Name • Dortmund • Thank you for your order!</p>
+</footer>
+
+<script>
+function getCart() {
+  return JSON.parse(localStorage.getItem('cart') || '[]');
+}
+function saveCart(cart) {
+  localStorage.setItem('cart', JSON.stringify(cart));
+  render();
+}
+function render() {
+  const cart = getCart();
+  const container = document.getElementById('cart-content');
+  const formSection = document.getElementById('form-section');
+  
+  if (cart.length === 0) {
+    container.innerHTML = '<div class="empty">Your order is empty — go add some products!</div>';
+    document.getElementById('total').textContent = 'Total: €0.00';
+    formSection.style.display = 'none';
+    return;
+  }
+  
+  formSection.style.display = 'block';
+  let html = '';
+  let total = 0;
+  let details = '';
+  
+  cart.forEach(item => {
+    const subtotal = item.price * item.qty;
+    total += subtotal;
+    html += `
+      <div class="item">
+        <div><strong>${item.name}</strong> × ${item.qty}</div>
+        <div>€${subtotal.toFixed(2)}</div>
+      </div>
+    `;
+    details += `${item.name} × ${item.qty} = €${subtotal.toFixed(2)}\n`;
+  });
+  
+  container.innerHTML = html;
+  document.getElementById('total').textContent = 'Total: €' + total.toFixed(2);
+  document.getElementById('order-details').value = details + '\nTotal: €' + total.toFixed(2);
+}
+function clearCart() {
+  if (confirm('Clear your order?')) {
+    saveCart([]);
+    render();
+  }
+}
+render();
+</script>
+</body>
+</html>
