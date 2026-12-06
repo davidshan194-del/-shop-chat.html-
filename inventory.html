@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Inventory — Dortmund</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background: #f5f7fa; padding: 20px; max-width: 1200px; margin: 0 auto; }
+        h1 { text-align: center; color: #2d3748; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #718096; margin-bottom: 30px; }
+        
+        /* Tabs */
+        .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; justify-content: center; }
+        .tab-btn { padding: 10px 20px; background: #e2e8f0; border: none; border-radius: 8px; cursor: pointer; font-size: 15px; font-weight: 600; transition: all 0.2s; }
+        .tab-btn:hover { background: #cbd5e0; }
+        .tab-btn.active { background: #2b6cb0; color: white; }
+        
+        /* Content */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        h2 { color: #2d3748; margin: 20px 0 12px; font-size: 19px; display: flex; align-items: center; gap: 8px; }
+        
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 30px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #edf2f7; }
+        th { background: #2d3748; color: white; font-weight: 600; font-size: 14px; }
+        td { font-size: 14px; color: #2d3748; }
+        tr:hover { background: #f7fafc; }
+        .stock-low { color: #c53030; font-weight: bold; }
+        .stock-ok { color: #2f855a; }
+        
+        /* Summary */
+        .summary { background: white; border-radius: 10px; padding: 25px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-top: 30px; }
+        .summary h3 { margin-bottom: 15px; color: #2d3748; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
+        .summary-item { padding: 12px; background: #f7fafc; border-radius: 6px; text-align: center; }
+        .summary-item strong { display: block; font-size: 18px; color: #2b6cb0; margin-bottom: 4px; }
+        .total-line { margin-top: 15px; padding-top: 15px; border-top: 2px solid #e2e8f0; font-size: 17px; font-weight: bold; text-align: right; }
+        
+        .footer { text-align: center; margin-top: 40px; color: #718096; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <h1>📦 Shop Inventory System</h1>
+    <p class="subtitle">Dortmund — Complete Stock Management</p>
+
+    <!-- Category Tabs -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('all')">📊 All Items</button>
+        <button class="tab-btn" onclick="openTab('soft-drinks')">🥤 Soft Drinks</button>
+        <button class="tab-btn" onclick="openTab('beers')">🍺 Beers</button>
+        <button class="tab-btn" onclick="openTab('cigarettes')">🚬 Cigarettes</button>
+        <button class="tab-btn" onclick="openTab('snacks')">🥨 Snacks</button>
+    </div>
+
+    <!-- ALL ITEMS -->
+    <div id="all" class="tab-content active">
+        <h2>📊 Complete Inventory — All Categories</h2>
+        
+        <h3 style="margin-top:25px;">🥤 Soft Drinks</h3>
+        <table>
+            <tr><th>ID</th><th>Item Name</th><th>Unit</th><th>Price (€)</th><th>In Stock</th><th>Min. Stock</th></tr>
+            <tr><td>SD01</td><td>Cola 0.5L</td><td>Bottle</td><td>1.20</td><td class="stock-ok">50</td><td>12</td></tr>
+            <tr><td>SD02</td><td>Cola 1.0L</td><td>Bottle</td><td>2.10</td><td class="stock-ok">30</td><td>8</td></tr>
+            <tr><td>SD03</td><td>Cola Zero 0.5L</td><td>Bottle</td><td>1.20</td><td class="stock-ok">40</td><td>10</td></tr>
+            <tr><td>SD04</td><td>Orange Soda 0.5L</td><td>Bottle</td><td>1.20</td><td class="stock-ok">35</td><td>8</td></tr>
+            <tr><td>SD05</td><td>Lemonade 0.5L</td><td>Bottle</td><td>1.10</td><td class="stock-ok">45</td><td>10</td></tr>
+            <tr><td>SD06</td><td>Sparkling Water 0.5L</td><td>Bottle</td><td>0.80</td><td class="stock-ok">60</td><td>15</td></tr>
+            <tr><td>SD07</td><td>Still Water 0.5L</td><td>Bottle</td><td>0.70</td><td class="stock-ok">55</td><td>15</td></tr>
+            <tr><td>SD08</td><td>Iced Tea 0.5L</td><td>Bottle</td><td>1.30</td><td class="stock-ok">40</td><td>10</td></tr>
+            <tr><td>SD09</td><td>Energy Drink 0.25L</td><td>Can</td><td>1.50</td><td class="stock-ok">48</td><td>12</td></tr>
+            <tr><td>SD10</td><td>Fruit Juice 0.33L</td><td>Bottle</td><td>1.60</td><td class="stock-ok">25</td><td>6</td></tr>
+        </table>
+
+        <h3 style="margin-top:25px;">🍺 Beers</h3>
+        <table>
+            <tr><th>ID</th><th>Item Name</th><th>Unit</th><th>Price (€)</th><th>In Stock</th><th>Min. Stock</th></tr>
+            <tr><td>BE01</td><td>Pilsner 0.33L</td><td>Bottle</td><td>1.00</td><td class="stock-ok">60</td><td>15</td></tr>
+            <tr><td>BE02</td><td>Pilsner 0.5L</td><td>Bottle</td><td>1.50</td><td class="stock-ok">45</td><td>12</td></tr>
+            <tr><td>BE03</td><td>Wheat Beer 0.5L</td><td>Bottle</td><td>1.60</td><td class="stock-ok">50</td><td>12</td></tr>
+            <tr><td>BE04</td><td>Wheat Beer 0.33L</td><td>Bottle</td><td>1.10</td><td class="stock-ok">40</td><td>10</td></tr>
+            <tr><td>BE05</td><td>Dark Beer 0.5L</td><td>Bottle</td><td>1.60</td><td class="stock-ok">30</td><td>8</td></tr>
+            <tr><td>BE06</td><td>Radler 0.5L</td><td>Bottle</td><td>1.50</td><td class="stock-ok">35</td><td>8</td></tr>
+            <tr><td>BE07</td><td>Pilsner Can 0.5L</td><td>Can</td><td>1.40</td><td class="stock-ok">48</td><td>12</td></tr>
+            <tr><td>BE08</td><td>Wheat Beer Can 0.5L</td><td>Can</td><td>1.50</td><td class="stock-ok">42</td><td>10</td></tr>
+        </table>
+
+        <h3 style="margin-top:25px;">🚬 Cigarettes & Tobacco</h3>
+        <table>
+            <tr><th>ID</th><th>Item Name</th><th>Unit</th><th>Price (€)</th><th>In Stock</th><th>Min. Stock</th></tr>
+            <tr><td>CG01</td><td>Brand A (Full Flavor)</td><td>Pack</td><td>8.00</td><td class="stock-ok">20</td><td>6</td></tr>
+            <tr><td>CG02</td><td>Brand A (Lights)</td><td>Pack</td><td>8.00</td><td class="stock-ok">18</td><td>6</td></tr>
+            <tr><td>CG03</td><td>Brand B (Full Flavor)</td><td>Pack</td><td>7.70</td><td class="stock-ok">24</td><td>6</td></tr>
+            <tr><td>CG04</td><td>Brand B (Lights)</td><td>Pack</td><td>7.70</td><td class="stock-ok">22</td><td>6</td></tr>
+            <tr><td>CG05</td><td>Brand C</td><td>Pack</td><td>7.30</td><td class="stock-ok">30</td><td>8</td></tr>
+            <tr><td>CG06</td><td>Brand D (Premium)</td><td>Pack</td><td>8.50</td><td class="stock-ok">15</td><td>5</td></tr>
+            <tr><td>CG07</td><td>Brand E (Super Slims)</td><td>Pack</td><td>7.90</td><td class="stock-ok">16</td><td>5</td></tr>
+            <tr><td>CG08</td><td>Rolling Tobacco 30g</td><td>Pouch</td><td>6.50</td><td class="stock-ok">12</td><td>4</td></tr>
+        </table>
+
+        <h3 style="margin-top:25px;">🥨 Snacks</h3>
+        <table>
+            <tr><th>ID</th><th>Item Name</th><th>Unit</th><th>Price (€)</th><th>In Stock</th><th>Min. Stock</th></tr>
+            <tr><td>SN01</td><td>Potato Chips (Salted)</td><td>Bag</td><td>1.50</td><td class="stock-ok">30</td><td>8</td></tr>
+            <tr><td>SN02</td><td>Potato Chips (Paprika)</td><td>Bag</td><td>1.50</td><td class="stock-ok">28</td><td>8</td></tr>
+            <tr><td>SN03</td><td>Potato Chips (Sour Cream)</td><td>Bag</td><td>1.60</td><td class="stock-ok">25</td><td>6</td></tr>
+            <tr><td>SN04</td><td>Pretzels</td><td>Pack</td><td>1.30</td><td class="stock-ok">35</td><td>10</td></tr>
+            <tr><td>SN05</td><td>Roasted Peanuts</td><td>Bag</td><td>1.80</td><td class="stock-ok">20</td><td>6</td></tr>
+            <tr><td>SN06</td><td>Chocolate Bar (Milk)</td><td>Bar</td><td>1.20</td><td class="stock-ok">40</td><td>12</td></tr>
+            <tr><td>SN07</td><td>Chocolate Bar (Dark)</td><td>Bar</td><td>1.30</td><td class="stock-ok">22</td><td>6</td></tr>
+            <tr><td>SN08</td><td>Energy Bar</td><td>Piece</td><td>1.80</td><td class="stock-ok">18</td><td>5</td></tr>
+            <tr><td>SN09</td><td>Popcorn</td><td>Bag</td><td>1.40</td><td class="stock-ok">24</td><td>6</td></tr>
+            <tr><td>SN10</td><td>Crackers</td><td>Pack</td><td>1.20</td><td class="stock-ok">26</td><td>8</td></tr>
+        </table>
+    </div>
+
+    <!-- SOFT DRINKS ONLY -->
+    <div id="soft-drinks" class="tab-content">
+        <h2>🥤 Soft Drinks — 10 Items</h2>
+        <table>
+            <tr><th>ID</th><th>Item Name</th><th>Unit</th><th>Price (€)</th><th>In Stock</th><th>Min. Stock</th></tr>
+            <tr><td>SD01</td><td>Cola 0.5L</td><td>Bottle</td><td>1.20</td><td class="stock-ok">50</td><td>12</td></tr>
+            <tr><td>SD02</td><td>Cola 1.0L</td><td>Bottle</td><td>2.10</td><td class="stock-ok">30</td><td>8</td></tr>
+            <tr><td>SD03</td><td>Cola Zero 0.5L</td><td>Bottle</td><td>1.20</td><td class="stock-ok">40</td><td>10</td></tr>
+            <tr><td>SD04</td><td>Orange Soda 0.5L</td><td>Bottle</td><td>1.20</td><td class="stock-ok">35</td><td>8</td></tr>
+            <tr><td>SD05</td><td>Lemonade 0.5L</td><td>Bottle</td><td>1.10</td><td class="stock-ok">45</td><td>10</td></tr>
+            <tr><td>SD06</td><td>Sparkling Water 0.5L</td><td>Bottle</td><td>0.80</td><td class="stock-ok">60</td><td>15</td></tr>
+            <tr><td>SD07</td><td>Still Water 0.5L</td><td>Bottle</td><td>0.70</td><td class="stock-ok">55</td><td>15</td></tr>
+            <tr><td>SD08</td><td>Iced Tea 0.5L</td><td>Bottle</td><td>1.30</td><td class="stock-ok">40</td><td>10</td></tr>
+            <tr><td>SD09</td><td>Energy Drink 0.25L</td><td>Can</td><td>1.50</td><td class="stock-ok">48</td><td>12</td></tr>
+            <tr><td>SD10</td><td>Fruit Juice 0.33L</td><td>Bottle</td><td>1.60</td><td class="stock-ok">25</td><td>6</td></tr>
+        </table>
+    </div>
+
+    <!-- BEERS ONLY -->
+    <div id="beers" class="tab-content">
+        <h2>🍺 Beers — 8 Items</h2>
+        <table>
+            <tr><th>ID</th><th>Item Name</th><th>Unit</th><th>Price (€)</th><th>In Stock</th><th>Min. Stock</th></tr>
+            <tr><td>BE01</td><td>Pilsner 0.33L</td><td>Bottle</td><td>1.00</td><td class="stock-ok">60</td><td>15</td></tr>
+            <tr><td>BE02</td><td>Pilsner 0.5L</td><td>B
