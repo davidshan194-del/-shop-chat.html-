@@ -1,49 +1,299 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Store — Dortmund</title>
-  <style>
-    * {box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0;}
-    body {background: #f9f9f9; color: #333; line-height: 1.6;}
-    header {background: #2d3748; color: white; padding: 20px; text-align: center;}
-    nav {background: white; padding: 12px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1);}
-    nav a {margin: 0 15px; text-decoration: none; color: #2d3748; font-weight: bold;}
-    nav a:hover {color: #e53e3e;}
-    main {max-width: 1000px; margin: 30px auto; padding: 0 20px;}
-    .hero {background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); text-align: center;}
-    .btn {display: inline-block; background: #e53e3e; color: white; padding: 12px 30px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 20px;}
-    .btn:hover {background: #c53030;}
-    footer {background: #2d3748; color: white; text-align: center; padding: 20px; margin-top: 50px; font-size: 0.9em;}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Inventory — Dortmund</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #f0f4f8;
+            padding: 20px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #1e3a5f, #2b6cb0);
+            color: white;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        header h1 { font-size: 28px; margin-bottom: 5px; }
+        header p { opacity: 0.9; font-size: 15px; }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+        .tab-btn {
+            padding: 12px 22px;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            color: #2d3748;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .tab-btn:hover {
+            background: #edf2f7;
+            transform: translateY(-1px);
+        }
+        .tab-btn.active {
+            background: #2b6cb0;
+            color: white;
+            box-shadow: 0 3px 8px rgba(43, 108, 176, 0.3);
+        }
+
+        /* Content Sections */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #1e3a5f;
+            margin: 0 0 15px 0;
+            font-size: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-bottom: 30px;
+        }
+        th {
+            background: #2d3748;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 14px 16px;
+            text-align: left;
+        }
+        td {
+            padding: 13px 16px;
+            font-size: 14px;
+            color: #2d3748;
+            border-bottom: 1px solid #f0f4f8;
+        }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #f7fafc; }
+        .stock-low { color: #c53030; font-weight: 600; }
+        .stock-ok { color: #2f855a; font-weight: 500; }
+
+        /* Summary Cards */
+        .summary {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-top: 30px;
+        }
+        .summary h3 {
+            color: #1e3a5f;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .summary-card {
+            padding: 18px;
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            border-radius: 8px;
+            text-align: center;
+        }
+        .summary-card span { display: block; }
+        .summary-card .label { font-size: 13px; color: #718096; margin-bottom: 5px; }
+        .summary-card .value { font-size: 22px; font-weight: 700; color: #2b6cb0; }
+        .summary-card .small { font-size: 12px; color: #718096; margin-top: 3px; }
+        .grand-total {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+            text-align: right;
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e3a5f;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        @media(max-width: 768px) {
+            body { padding: 12px; }
+            header h1 { font-size: 22px; }
+            table { font-size: 13px; }
+            th, td { padding: 10px 8px; }
+        }
+    </style>
 </head>
 <body>
 
-<header>
-  <h1>Your Store Name</h1>
-  <p>— Drinks • Snacks • More — Dortmund</p>
-</header>
+    <header>
+        <h1>🏪 Shop Inventory System</h1>
+        <p>Dortmund — Complete Stock Management</p>
+    </header>
 
-<nav>
-  <a href="index.html">Home</a>
-  <a href="products.html">Products</a>
-  <a href="order.html">Your Order</a>
-  <a href="contact.html">Contact</a>
-</nav>
+    <!-- Navigation -->
+    <nav class="tabs">
+        <button class="tab-btn active" onclick="openTab('all')">📊 All Items</button>
+        <button class="tab-btn" onclick="openTab('soft-drinks')">🥤 Soft Drinks</button>
+        <button class="tab-btn" onclick="openTab('beers')">🍺 Beers</button>
+        <button class="tab-btn" onclick="openTab('cigarettes')">🚬 Cigarettes</button>
+        <button class="tab-btn" onclick="openTab('snacks')">🥨 Snacks</button>
+    </nav>
 
-<main>
-  <div class="hero">
-    <h2>Welcome!</h2>
-    <p>Browse our products and place your order online — easy and quick. Pickup in Dortmund.</p>
-    <a href="products.html" class="btn">View Products</a>
-  </div>
-</main>
+    <!-- ================================= ALL ITEMS ================================= -->
+    <section id="all" class="tab-content active">
+        <h2>📊 Complete Inventory — All Categories</h2>
 
-<footer>
-  <p>Your Store Name • Your Address, Dortmund • Mon–Sat: [Your Hours]</p>
-</footer>
+        <h3 style="margin:25px 0 12px; font-size:17px;">🥤 Soft Drinks</h3>
+        <table>
+            <tr><th>ID</th><th>Item Name</th><th>Unit</th><th>Price (€)</th><th>In Stock</th><th>Min. Stock</th></tr>
+            <tr><td>SD01</td><td>Cola 0.5L</td><td>Bottle</td><td>1.20</td><td class="stock-ok">50</td><td>12</td></tr>
+            <tr><td>SD02</td><td>Cola 1.0L</td><td>Bottle</td><td>2.10</td><td class="stock-ok">30</td><td>8</td></tr>
+            <tr><td>SD03</td><td>Cola Zero 0.5L</td><td>Bottle</td><td>1.20</td><td class="stock-ok">40</td><td>10</td></tr>
+            <tr><td>SD04</td><td>Orange Soda 0.5L</td><td>Bottle</td><td>1.20</td><td class="stock-ok">35</td><td>8</td></tr>
+            <tr><td>SD05</td><td>Lemonade 0.5L</td><td>Bottle</td><td>1.10</td><td class="stock-ok">45</td><td>10</td></tr>
+            <tr><td>SD06</td><td>Sparkling Water 0.5L</td><td>Bottle</td><td>0.80</td><td class="stock-ok">60</td><td>15</td></tr>
+            <tr><td>SD07</td><td>Still Water 0.5L</td><td>Bottle</td><td>0.70</td><td class="stock-ok">55</td><td>15</td></tr>
+            <tr><td>SD08</td><td>Iced Tea 0.5L</td><td>Bottle</td><td>1.30</td><td class="stock-ok">40</td><td>10</td></tr>
+            <tr><td>SD09</td><td>Energy Drink 0.25L</td><td>Can</td><td>1.50</td><td class="stock-ok">48</td><td>12</td></tr>
+            <tr><td>SD10</td><td>Fruit Juice 0.33L</td><td>Bottle</td><td>1.60</td><td class="stock-ok">25</td><td>6</td></tr>
+        </table>
 
-</body>
-</html>
+        <h3 style="margin:25px 0 12px; font-size:17px;">🍺 Beers</h3>
+        <table>
+            <tr><th>ID</th><th>Item Name</th><th>Unit</th><th>Price (€)</th><th>In Stock</th><th>Min. Stock</th></tr>
+            <tr><td>BE01</td><td>Pilsner 0.33L</td><td>Bottle</td><td>1.00</td><td class="stock-ok">60</td><td>15</td></tr>
+            <tr><td>BE02</td><td>Pilsner 0.5L</td><td>Bottle</td><td>1.50</td><td class="stock-ok">45</td><td>12</td></tr>
+            <tr><td>BE03</td><td>Wheat Beer 0.5L</td><td>Bottle</td><td>1.60</td><td class="stock-ok">50</td><td>12</td></tr>
+            <tr><td>BE04</td><td>Wheat Beer 0.33L</td><td>Bottle</td><td>1.10</td><td class="stock-ok">40</td><td>10</td></tr>
+            <tr><td>BE05</td><td>Dark Beer 0.5L</td><td>Bottle</td><td>1.60</td><td class="stock-ok">30</td><td>8</td></tr>
+            <tr><td>BE06</td><td>Radler 0.5L</td><td>Bottle</td><td>1.50</td><td class="stock-ok">35</td><td>8</td></tr>
+            <tr><td>BE07</td><td>Pilsner Can 0.5L</td><td>Can</td><td>1.40</td><td class="stock-ok">48</td><td>12</td></tr>
+            <tr><td>BE08</td><td>Wheat Beer Can 0.5L</td><td>Can</td><td>1.50</td><td class="stock-ok">42</td><td>10</td></tr>
+        </table>
 
+        <h3 style="margin:25px 0 12px; font-size:17px;">🚬 Cigarettes & Tobacco</h3>
+        <table>
+            <tr><th>ID</th><th>Item Name</th><th>Unit</th><th>Price (€)</th><th>In Stock</th><th>Min. Stock</th></tr>
+            <tr><td>CG01</td><td>Brand A (Full Flavor)</td><td>Pack</td><td>8.00</td><td class="stock-ok">20</td><td>6</td></tr>
+            <tr><td>CG02</td><td>Brand A (Lights)</td><td>Pack</td><td>8.00</td><td class="stock-ok">18</td><td>6</td></tr>
+            <tr><td>CG03</td><td>Brand B (Full Flavor)</td><td>Pack</td><td>7.70</td><td class="stock-ok">24</td><td>6</td></tr>
+            <tr><td>CG04</td><td>Brand B (Lights)</td><td>Pack</td><td>7.70</td><td class="stock-ok">22</td><td>6</td></tr>
+            <tr><td>CG05</td><td>Brand C</td><td>Pack</td><td>7.30</td><td class="stock-ok">30</td><td>8</td></tr>
+            <tr><td>CG06</td><td>Brand D (Premium)</td><td>Pack</td><td>8.50</td><td class="stock-ok">15</td><td>5</td></tr>
+            <tr><td>CG07</td><td>Brand E (Super Slims)</td><td>Pack</td><td>7.90</td><td class="stock-ok">16</td><td>5</td></tr>
+            <tr><td>CG08</td><td>Rolling Tobacco 30g</td><td>Pouch</td><td>6.50</td><td class="stock-ok">12</td><td>4</td></tr>
+        </table>
+
+        <h3 style="margin:25px 0 12px; font-size:17px;">🥨 Snacks</h3>
+        <table>
+            <tr><th>ID</th><th>Item Name</th><th>Unit</th><th>Price (€)</th><th>In Stock</th><th>Min. Stock</th></tr>
+            <tr><td>SN01</td><td>Potato Chips (Salted)</td><td>Bag</td><td>1.50</td><td class="stock-ok">30</td><td>8</td></tr>
+            <tr><td>SN02</td><td>Potato Chips (Paprika)</td><td>Bag</td><td>1.50</td><td class="stock-ok">28</td><td>8</td></tr>
+            <tr><td>SN03</td><td>Potato Chips (Sour Cream)</td><td>Bag</td><td>1.60</td><td class="stock-ok">25</td><td>6</td></tr>
+            <tr><td>SN04</td><td>Pretzels</td><td>Pack</td><td>1.30</td><td class="stock-ok">35</td><td>10</td></tr>
+            <tr><td>SN05</td><td>Roasted Peanuts</td><td>Bag</td><td>1.80</td><td class="stock-ok">20</td><td>6</td></tr>
+            <tr><td>SN06</td><td>Chocolate Bar (Milk)</td><td>Bar</td><td>1.20</td><td class="stock-ok">40</td><td>12</td></tr>
+            <tr><td>SN07</td><td>Chocolate Bar (Dark)</td><td>Bar</td><td>1.30</td><td class="stock-ok">22</td><td>6</td></tr>
+            <tr><td>SN08</td><td>Energy Bar</td><td>Piece</td><td>1.80</td><td class="stock-ok">18</td><td>5</td></tr>
+            <tr><td>SN09</td><td>Popcorn</td><td>Bag</td><td>1.40</td><td class="stock-ok">24</td><td>6</td></tr>
+            <tr><td>SN10</td><td>Crackers</td><td>Pack</td><td>1.20</td><td class="stock-ok">26</td><td>8</td></tr>
+        </table>
+
+        <!-- Summary -->
+        <div class="summary">
+            <h3>📈 Inventory Summary</h3>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <span class="label">🥤 Soft Drinks</span>
+                    <span class="value">10</span>
+                    <span class="small">448 units</span>
+                </div>
+                <div class="summary-card">
+                    <span class="label">🍺 Beers</span>
+                    <span class="value">8</span>
+                    <span class="small">352 units</span>
+                </div>
+                <div class="summary-card">
+                    <span class="label">🚬 Cigarettes</span>
+                    <span class="value">8</span>
+                    <span class="small">157 units</span>
+                </div>
+                <div class="summary-card">
+                    <span class="label">🥨 Snacks</span>
+                    <span class="value">10</span>
+                    <span class="small">268 units</span>
+                </div>
+            </div>
+            <div class="grand-total">
+                Grand Total: 36 Items — 1,225 Units
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================= SOFT DRINKS ================================= -->
+    <section id="soft-drinks" class="tab-content">
+        <h2>🥤 Soft Drinks — 10 Items</h2>
+        <table>
+            <tr><th>ID</th><th>Item Name</th><th>Unit</th><th>Price (€)</th><th>In Stock</th><th>Min. Stock</th></tr>
+            <tr><td>SD01</td><td>Cola 0.5L</td><td>Bottle</td><td>1.20</td><td class="stock-ok">50</td><td>12</td></tr>
+            <tr><td>SD02</td><td>Cola 1.0L</td><td>Bottle</td><td>2.10</td><td class="stock-ok">30</td><td>8</td></tr>
+            <tr><td>SD03</td><td>Cola Zero 0.5L</td><td>Bottle</td><td>1.20</td><td class="stock-ok">40</td><td>10</td></tr>
+            <tr><td>SD04</td><td>Orange Soda 0.5L</td><td>Bottle</td><td>1.20</td><td class="stock-ok">35</td><td>8</td></tr>
+            <tr><td>SD05</td><td>Lemonade 0.5L</td><td>Bottle</td><td>1.10</td><td class="stock-ok">45</td><td>10</td></tr>
+            <tr><td>SD06</td><td>Sparkling Water 0.5L</td><td>Bottle</td><td>0.80</td><td class="stock-ok">60</td><td>15</td></tr>
+            <tr><td>SD07</td><td>Still Water 0.5L</td><td>Bottle</td><td>0.70</td><td class="stock-ok">55</td><td>15</td></tr>
+            <tr><td>SD08</td><td>Iced Tea 0.5L</td><td>Bottle</td><td>1.30</td><td class="stock-ok">40</td><td>10</td></tr>
+            <tr><td>SD09</td><td>Energy Drink 0.25L</td><td>Can</td><td>1.50</td><td class="stock-ok">48</td><td>12</td></tr>
+            <tr><td>SD10</td><td>Fruit Juice 0.33L</td><td>Bottle</td><td>1.60</td><td class="stock-ok">25</td><td>6</td></tr>
+        </table>
+    </section>
+
+    <!-- ================================= BEERS ================================= -->
+    <section id="beers" class="tab-content">
+        <h2>🍺 Beers — 8 Items</h2>
+        <table>
+            <tr><th>ID</th><th>Item Name</th><th>Unit</th><th>Price (€)</th><th>In Stock</th><th>Min. Stock</th></tr>
+            <tr><td>BE01</td><td>Pilsner 0.33L</td><td>Bottle</td><td>1.00</td><td class="stock-ok">60</td><td>15</td></tr>
+            <tr><td>BE02</td><td>Pilsner 0.5L</td><td>Bottle</td><td>1.50</td><td class="stock-ok">45</td><td>12</td></tr>
+            <tr><td>BE03</td><td>Wheat Beer 0.5L</td><td>Bottle</td><td>1.60</td><td class="stock-ok">50</td><td>12</td></tr>
+            <tr><td>BE04</td><td>Wheat Beer 0.33L</td><td>Bottle</td><td>1.10</td><td class="stock-ok">40</td><td>10</td></tr>
+            <tr><td>BE05</td><td>Dark Beer 0.5L</td><td>Bottle
