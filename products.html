@@ -1,1 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — Your Store</title>
+  <style>
+    * {box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0;}
+    body {background: #f9f9f9; color: #333; line-height: 1.6;}
+    header {background: #2d3748; color: white; padding: 20px; text-align: center;}
+    nav {background: white; padding: 12px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1);}
+    nav a {margin: 0 15px; text-decoration: none; color: #2d3748; font-weight: bold;}
+    main {max-width: 1000px; margin: 30px auto; padding: 0 20px;}
+    h2 {margin-bottom: 25px; color: #2d3748;}
+    .grid {display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;}
+    .card {background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); text-align: center;}
+    .card h3 {font-size: 1.1em; margin-bottom: 8px;}
+    .price {font-size: 1.3em; font-weight: bold; color: #e53e3e; margin-bottom: 12px;}
+    button {background: #2f855a; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 0.95em;}
+    button:hover {background: #276749;}
+    .view-order {text-align: right; margin-bottom: 20px;}
+    .btn-cart {background: #e53e3e;}
+    .btn-cart:hover {background: #c53030;}
+    footer {background: #2d3748; color: white; text-align: center; padding: 20px; margin-top: 50px; font-size: 0.9em;}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Our Products</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="products.html">Products</a>
+  <a href="order.html">Your Order</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<main>
+  <div class="view-order">
+    <a href="order.html" class="btn-cart" style="display:inline-block; padding:10px 20px; color:white; border-radius:4px; text-decoration:none;">🛒 View Order (<span id="count">0</span>)</a>
+  </div>
+
+  <h2>Drinks</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Coca-Cola 0.5l</h3>
+      <div class="price">€1.20</div>
+      <button onclick="addToOrder('Coca-Cola 0.5l', 1.20)">+ Add</button>
+    </div>
+    <div class="card">
+      <h3>Fanta 0.5l</h3>
+      <div class="price">€1.20</div>
+      <button onclick="addToOrder('Fanta 0.5l', 1.20)">+ Add</button>
+    </div>
+    <div class="card">
+      <h3>Water 0.5l</h3>
+      <div class="price">€0.80</div>
+      <button onclick="addToOrder('Water 0.5l', 0.80)">+ Add</button>
+    </div>
+  </div>
+
+  <h2 style="margin-top:40px;">Snacks</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Chips — Paprika</h3>
+      <div class="price">€1.80</div>
+      <button onclick="addToOrder('Chips — Paprika', 1.80)">+ Add</button>
+    </div>
+    <div class="card">
+      <h3>Chocolate Bar</h3>
+      <div class="price">€1.50</div>
+      <button onclick="addToOrder('Chocolate Bar', 1.50)">+ Add</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Your Store Name • Dortmund • Open Mon–Sat</p>
+</footer>
+
+<script>
+function getCart() {
+  return JSON.parse(localStorage.getItem('cart') || '[]');
+}
+function saveCart(cart) {
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateCount();
+}
+function addToOrder(name, price) {
+  const cart = getCart();
+  const existing = cart.find(i => i.name === name);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ name, price, qty: 1 });
+  }
+  saveCart(cart);
+  alert(name + ' added to your order ✅');
+}
+function updateCount() {
+  const total = getCart().reduce((sum, i) => sum + i.qty, 0);
+  document.getElementById('count').textContent = total;
+}
+updateCount();
+</script>
+</body>
+</html>
 
